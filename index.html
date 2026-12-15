@@ -165,22 +165,22 @@
 
         <section class="mt-5" id="order" aria-labelledby="order-title">
             <h2 class="mb-3" id="order-title">Замовлення туру</h2>
-            <form class="row g-3 border bg-body-tertiary rounded-4 p-3 p-md-4 mx-0" action="#order" method="get">
+            <form id="order-form" class="row g-3 border bg-body-tertiary rounded-4 p-3 p-md-4 mx-0" action="#order">
                 <div class="col-12 col-md-6">
                     <label class="form-label" for="customer-name">Ваше ім’я (обов’язково)</label>
-                    <input class="form-control" type="text" id="customer-name" name="customer_name"
+                    <input class="form-control" type="text" id="customer-name"
                            placeholder="Богдан" autocomplete="name" required>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <label class="form-label" for="customer-phone">Номер телефону (обов’язково)</label>
-                    <input class="form-control" type="tel" id="customer-phone" name="customer_phone"
+                    <input class="form-control" type="tel" id="customer-phone"
                            placeholder="+380671234567" autocomplete="tel" required>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <label class="form-label" for="tour">Оберіть тур</label>
-                    <select class="form-select" id="tour" name="tour">
+                    <select class="form-select" id="tour">
                         <option value="carpathians">Відпочинок у Карпатах</option>
                         <option value="rome">Знайомство з Римом</option>
                         <option value="antalya">Морський відпочинок в Анталії</option>
@@ -189,7 +189,7 @@
 
                 <div class="col-12 col-md-6">
                     <label class="form-label" for="delivery-method">Спосіб отримання документів</label>
-                    <select class="form-select" id="delivery-method" name="delivery_method">
+                    <select class="form-select" id="delivery-method">
                         <option value="email">Електронною поштою</option>
                         <option value="office">Самовивіз з офісу</option>
                         <option value="courier">Кур’єрська доставка</option>
@@ -198,13 +198,14 @@
 
                 <div class="col-12">
                     <label class="form-label" for="comment">Коментар до замовлення</label>
-                    <textarea class="form-control" id="comment" name="comment" rows="5"
+                    <textarea class="form-control" id="comment" rows="5"
                               placeholder="Бажані дати, кількість туристів та побажання"></textarea>
                 </div>
 
                 <div class="col-12">
-                    <button class="btn btn-primary" type="submit">Надіслати заявку</button>
+                    <button class="btn btn-primary" type="submit">Перевірити заявку</button>
                 </div>
+                <p id="order-status" class="col-12 mb-0 d-none" role="status"></p>
             </form>
         </section>
     </main>
@@ -242,14 +243,6 @@
     </footer>
 
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script>
-        const tourSelect = document.getElementById('tour');
-
-        for (const link of document.querySelectorAll('[data-tour]')) {
-            link.addEventListener('click', () => {
-                tourSelect.value = link.dataset.tour;
-            });
-        }
-    </script>
+    <script src="js/order.js"></script>
 </body>
 </html>
