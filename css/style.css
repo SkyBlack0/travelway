@@ -1,0 +1,82 @@
+:root {
+    --bs-body-color: #12355b;
+    --bs-body-bg: #f7fbff;
+    --bs-body-font-family: "Inter", Arial, sans-serif;
+    --bs-secondary-color: #566f7a;
+    --bs-primary: #e85d5d;
+    --bs-primary-rgb: 232, 93, 93;
+    --bs-primary-text-emphasis: #9f343c;
+    --bs-border-color: #d6e4f0;
+    --bs-border-radius: .625rem;
+    --bs-border-radius-xl: 1rem;
+    --bs-tertiary-bg-rgb: 231, 241, 251;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 700;
+}
+
+.navbar {
+    --bs-navbar-brand-color: #12355b;
+    --bs-navbar-brand-hover-color: #12355b;
+    --bs-navbar-color: #12355b;
+    --bs-navbar-hover-color: #9f343c;
+}
+
+.hero-banner {
+    background-image: linear-gradient(to right, #e7f1fb, var(--bs-body-bg));
+}
+
+.btn-primary {
+    --bs-btn-color: #251416;
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #bc4148;
+    --bs-btn-hover-border-color: #bc4148;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f343c;
+    --bs-btn-active-border-color: #9f343c;
+    --bs-btn-focus-shadow-rgb: 188, 65, 72;
+    --bs-btn-border-radius: 1.5rem;
+    --bs-btn-font-weight: 700;
+}
+
+.card {
+    --bs-card-bg: #fff;
+    --bs-card-border-radius: var(--bs-border-radius-xl);
+}
+
+.table-primary {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: #e7f1fb;
+    --bs-table-border-color: var(--bs-border-color);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #bc4148;
+    box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .24);
+}
+
+.site-footer {
+    --bs-body-color-rgb: 255, 255, 255;
+    --bs-tertiary-bg-rgb: 18, 53, 91;
+}
+
+@media (min-width: 1400px) {
+    .container { max-width: 1280px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-banner > * { animation: fade-up .6s ease-out both; }
+    .hero-banner > :nth-child(2) { animation-delay: .1s; }
+    .hero-banner > :nth-child(3) { animation-delay: .2s; }
+    .hero-banner > :nth-child(4) { animation-delay: .3s; }
+    .hero-banner > :nth-child(5) { animation-delay: .4s; }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
